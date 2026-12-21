@@ -32,10 +32,76 @@
     .overview-video strong { color: var(--ink); font-weight: 600; }
     .overview-video a { flex: none; color: var(--accent); font-weight: 600; }
     .overview-video a:hover { text-decoration: underline; }
-    .results-section .section-heading { margin-left: 0; }
-    .results-section .hero-results { margin: 0 auto 40px; }
+    /* Use the same left edge for section headings and content. */
+    .authors .author-pair { color: inherit; padding: 0; white-space: nowrap; }
+    .section-heading, .framework-explorer { margin-left: 0; }
+    .math-pair > div { display: grid; grid-template-rows: 1fr auto; }
+    .math-pair .tiny-label { line-height: 1.45; }
+    .scale-control input { display: block; margin-inline: 0; }
+    #bibtex { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    /* Keep the two sets of controls and source links on common baselines. */
+    .results-section .hero-results {
+      margin: 0 auto 40px;
+      max-width: none;
+      align-items: stretch;
+    }
+    .result-demo { display: flex; flex-direction: column; min-width: 0; }
+    .demo-card { flex: 1; }
+    #latent-animation .demo-axis-title[text-anchor="middle"] { transform: translateY(18px); }
+    .comparison-panels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .comparison-panels svg { min-width: 0; }
+
+    @media (min-width: 741px) and (max-width: 1000px) {
+      .demo-legend { gap: 6px 12px; font-size: 15px; }
+      .demo-legend > span::before { width: 14px; margin-right: 5px; }
+      .demo-heading { min-height: 96px; }
+      .demo-readouts strong { font-size: 17px; }
+      .math-pair { gap: 12px; }
+      .scaling-card { padding: 20px; }
+      .scaling-equation { font-size: 16px; }
+    }
     @media (max-width: 740px) {
       .overview-video figcaption { flex-direction: column; }
+      .authors { font-size: 17px; }
+      .affiliations .institution { display: block; }
+      .affiliations .separator { display: none; }
+      .demo-legend { row-gap: 6px; }
+      .accuracy-chart { overflow: visible; }
+      .comparison-panels { grid-template-columns: minmax(0, 340px); justify-content: center; gap: 16px; }
+      .chart-legend { justify-content: center; margin-bottom: 20px; }
+    }
+    @media (max-width: 540px) {
+      .nav-wrap nav a:first-child, .authors .pair-separator { display: none; }
+      .authors .author-pair { display: block; }
+      .authors br { display: none; }
+      .diagram-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 10px; flex-basis: 100%; }
+      .result-tabs button { white-space: normal; padding-inline: 6px; }
+    }
+    @media (max-width: 390px) {
+      .nav-wrap { gap: 6px; }
+      .nav-wrap .brand { font-size: 17px; }
+      .nav-wrap nav a { font-size: 14px; padding-inline: 5px; }
+      .error-table-wrap th, .error-table-wrap td { white-space: normal; padding-inline: 4px; }
+      .error-table-wrap th:first-child { padding-left: 0; }
+      .scaling-card { padding: 16px; }
+      .math-pair { gap: 10px; }
+      .scaling-equation { font-size: 16px; }
+    }
+    @media (max-width: 359px) {
+      .nav-wrap .brand { font-size: 15px; }
+      .nav-wrap nav a { font-size: 13px; padding-inline: 4px; }
+      .hero-actions .button { padding-inline: 10px; font-size: 14px; gap: 5px; }
+      .hero-actions .button svg { width: 15px; }
+      .demo-readouts { gap: 5px; }
+      .demo-readouts span { font-size: 10px; letter-spacing: 0; }
+      .demo-readouts.four { grid-template-columns: repeat(2,1fr); }
+      .demo-legend { column-gap: 9px; font-size: 13px; }
+      .demo-legend > span::before { width: 12px; margin-right: 4px; }
+      .result-tabs button { font-size: 13px; padding-inline: 3px; }
+      .metric-strip > div { padding-inline: 10px; }
+      .metric-strip strong { font-size: 22px; }
+      .metric-strip strong small, .metric-strip strong em { font-size: 17px; }
     }
   </style>
 </head>
@@ -54,8 +120,9 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="container hero-copy">
         <h1>AeroMELD-Coag: Learning Aerosol Coagulation Dynamics in Latent Space</h1>
-        <p class="authors">Wenhan Tang<span>·</span>Ruqi Yang<span>·</span>Jeffrey H. Curtis<span>·</span>Ehsan Saleh<span class="mobile-author-separator">·</span><br> Lekha Patel<span>·</span>Peter A. Bosler<span>·</span>Nicole Riemer<span>·</span>Matthew West</p>
-        <p class="affiliations">University of Illinois Urbana-Champaign &nbsp;·&nbsp; University of Wisconsin–Madison &nbsp;·&nbsp; Sandia National Laboratories</p>
+        <p class="authors"><span class="author-pair">Wenhan Tang<span>·</span>Ruqi Yang</span><span class="pair-separator">·</span><span class="author-pair">Jeffrey H. Curtis<span>·</span>Ehsan Saleh</span><br>
+          <span class="author-pair">Lekha Patel<span>·</span>Peter A. Bosler</span><span class="pair-separator">·</span><span class="author-pair">Nicole Riemer<span>·</span>Matthew West</span></p>
+        <p class="affiliations"><span class="institution">University of Illinois Urbana-Champaign</span><span class="separator"> &nbsp;·&nbsp; </span><span class="institution">University of Wisconsin–Madison</span><span class="separator"> &nbsp;·&nbsp; </span><span class="institution">Sandia National Laboratories</span></p>
         <div class="hero-actions"><a class="button" href="https://arxiv.org/abs/2609.31271" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper</a><a class="button" href="#how-it-works"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h9v9M6 9v9h9"/></svg>Method</a><a class="button" href="#paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h5v6H7v5H4v-5zM15 6h5v6h-3v5h-3v-5z"/></svg>BibTeX</a></div>
       </div>
       <figure class="container overview-video">
@@ -117,7 +184,7 @@
             <svg id="number-animation" viewBox="0 0 500 285" role="img" aria-label="Animated number-concentration trajectories from the selected published 48-hour rollout"></svg>
             <div class="demo-legend"><span class="ref">PartMC</span><span class="aero">AeroMELD</span><span class="sectional">Sectional</span></div>
             <div class="latent-subheading"><h3>Nine latent shape coordinates</h3><span>solid: PartMC · dashed: AeroMELD</span></div>
-            <svg id="latent-animation" viewBox="0 0 500 205" role="img" aria-label="Nine latent-coordinate reference and prediction traces from the same published rollout"></svg>
+            <svg id="latent-animation" viewBox="0 0 500 223" role="img" aria-label="Nine latent-coordinate reference and prediction traces from the same published rollout"></svg>
             <div class="demo-controls"><button type="button" id="rollout-play" class="plot-play" aria-label="Pause rollout animation" aria-pressed="true">Ⅱ</button><label class="sr-only" for="rollout-position">Elapsed time in the published rollout</label><input type="range" min="0" max="48" value="0" step="0.1" id="rollout-position"><span>48 h</span></div>
           </div>
           <p class="demo-source">48 h rollout · <a href="assets/source-figures/rollout.pdf" target="_blank" rel="noopener">Source figure</a></p>
@@ -138,7 +205,11 @@
       </div>
       <div class="result-tabs" role="tablist" aria-label="Result to explore"><button id="result-tab-ccn" role="tab" aria-selected="true" aria-controls="result-panel" data-result="ccn">Cloud activation</button><button id="result-tab-freezing" role="tab" aria-selected="false" aria-controls="result-panel" data-result="freezing" tabindex="-1">Immersion freezing</button><button id="result-tab-dynamics" role="tab" aria-selected="false" aria-controls="result-panel" data-result="dynamics" tabindex="-1">Rollout accuracy</button></div>
       <div id="result-panel" class="result-panel" role="tabpanel" aria-labelledby="result-tab-ccn"><div class="result-description"><div><h3 id="result-title">Composition differences change cloud activation.</h3><p id="result-text">In this selected case, particles of similar size have different critical supersaturations. The sectional representation averages composition within each size bin. AeroMELD more closely follows the particle-resolved activation spectrum.</p></div></div><a id="result-image-link" href="assets/ccn.png" target="_blank" rel="noopener" aria-label="Open result figure at full size"><img id="result-image" src="assets/ccn.png" alt="Selected CCN case comparing activation spectra and wet-diameter versus critical-supersaturation distributions." loading="lazy" width="1584" height="888"></a><p class="figure-caption" id="result-caption">Selected mixing-state example from the arXiv paper. Particle maps show PartMC and sectional representations; AeroMELD is evaluated through its predicted activation spectrum.</p></div>
-      <figure class="accuracy-chart" id="comparison"><h2>Comparison with the sectional model</h2><div class="chart-legend"><span class="legend-aero">AeroMELD</span><span class="legend-sectional">Sectional</span></div><svg viewBox="0 0 1060 320" role="img" aria-label="Pooled mean errors: composition 13.5 versus 31.2 percent, CCN activation 1.38 versus 1.98 percent, and frozen fraction 0.56 versus 1.72 percent."><text x="165" y="25" text-anchor="middle" class="chart-title">Size-resolved composition</text><path d="M 60 250.0 H 305" class="gridline"/><text x="50" y="255.0" text-anchor="end" class="tick">0%</text><path d="M 60 205.0 H 305" class="gridline"/><text x="50" y="210.0" text-anchor="end" class="tick">10%</text><path d="M 60 160.0 H 305" class="gridline"/><text x="50" y="165.0" text-anchor="end" class="tick">20%</text><path d="M 60 115.0 H 305" class="gridline"/><text x="50" y="120.0" text-anchor="end" class="tick">30%</text><path d="M 60 70.0 H 305" class="gridline"/><text x="50" y="75.0" text-anchor="end" class="tick">40%</text><rect x="103" y="189.25" width="57" height="60.75" rx="2" class="bar-aero"/><text x="131.5" y="179.25" text-anchor="middle" class="bar-value">13.5%</text><text x="131.5" y="280" text-anchor="middle" class="tick">AeroMELD</text><rect x="207" y="109.6" width="57" height="140.4" rx="2" class="bar-sectional"/><text x="235.5" y="99.6" text-anchor="middle" class="bar-value">31.2%</text><text x="235.5" y="280" text-anchor="middle" class="tick">Sectional</text><text x="525" y="25" text-anchor="middle" class="chart-title">CCN activation</text><path d="M 420 250.0 H 665" class="gridline"/><text x="410" y="255.0" text-anchor="end" class="tick">0%</text><path d="M 420 205.0 H 665" class="gridline"/><text x="410" y="210.0" text-anchor="end" class="tick">0.625%</text><path d="M 420 160.0 H 665" class="gridline"/><text x="410" y="165.0" text-anchor="end" class="tick">1.25%</text><path d="M 420 115.0 H 665" class="gridline"/><text x="410" y="120.0" text-anchor="end" class="tick">1.875%</text><path d="M 420 70.0 H 665" class="gridline"/><text x="410" y="75.0" text-anchor="end" class="tick">2.5%</text><rect x="463" y="150.64000000000001" width="57" height="99.35999999999999" rx="2" class="bar-aero"/><text x="491.5" y="140.64000000000001" text-anchor="middle" class="bar-value">1.38%</text><text x="491.5" y="280" text-anchor="middle" class="tick">AeroMELD</text><rect x="567" y="107.44" width="57" height="142.56" rx="2" class="bar-sectional"/><text x="595.5" y="97.44" text-anchor="middle" class="bar-value">1.98%</text><text x="595.5" y="280" text-anchor="middle" class="tick">Sectional</text><text x="885" y="25" text-anchor="middle" class="chart-title">Frozen fraction</text><path d="M 780 250.0 H 1025" class="gridline"/><text x="770" y="255.0" text-anchor="end" class="tick">0%</text><path d="M 780 205.0 H 1025" class="gridline"/><text x="770" y="210.0" text-anchor="end" class="tick">0.5%</text><path d="M 780 160.0 H 1025" class="gridline"/><text x="770" y="165.0" text-anchor="end" class="tick">1%</text><path d="M 780 115.0 H 1025" class="gridline"/><text x="770" y="120.0" text-anchor="end" class="tick">1.5%</text><path d="M 780 70.0 H 1025" class="gridline"/><text x="770" y="75.0" text-anchor="end" class="tick">2%</text><rect x="823" y="199.6" width="57" height="50.400000000000006" rx="2" class="bar-aero"/><text x="851.5" y="189.6" text-anchor="middle" class="bar-value">0.56%</text><text x="851.5" y="280" text-anchor="middle" class="tick">AeroMELD</text><rect x="927" y="95.19999999999999" width="57" height="154.8" rx="2" class="bar-sectional"/><text x="955.5" y="85.19999999999999" text-anchor="middle" class="bar-value">1.72%</text><text x="955.5" y="280" text-anchor="middle" class="tick">Sectional</text></svg><figcaption>Pooled mean symmetric errors over 2,000 test trajectories and 49 hourly states. The frozen-fraction metric uses a logarithmic transform. Vertical scales differ across panels.</figcaption></figure><div class="comparison-summary"><div><h3>Diagnostic accuracy across the test set</h3><p>AeroMELD has lower pooled mean errors for size-resolved composition, CCN activation, and frozen fraction. The sectional model has lower errors for binned mass, binned number, scattering, and absorption.</p></div><div class="error-table-wrap"><table><caption>Pooled mean symmetric error</caption><thead><tr><th scope="col">Diagnostic</th><th scope="col">AeroMELD</th><th scope="col">Sectional</th></tr></thead><tbody><tr><th scope="row">Size-resolved composition</th><td>13.5%</td><td>31.2%</td></tr><tr><th scope="row">CCN activation</th><td>1.38%</td><td>1.98%</td></tr><tr><th scope="row">Frozen fraction</th><td>0.56%</td><td>1.72%</td></tr></tbody></table><p>2,000 test trajectories, 49 hourly states per trajectory. Frozen fraction uses a logarithmic evaluation transform; composition and CCN use untransformed quantities.</p></div></div>
+      <figure class="accuracy-chart" id="comparison"><h2>Comparison with the sectional model</h2><div class="chart-legend"><span class="legend-aero">AeroMELD</span><span class="legend-sectional">Sectional</span></div><div class="comparison-panels" role="img" aria-label="Pooled mean errors: composition 13.5 versus 31.2 percent, CCN activation 1.38 versus 1.98 percent, and frozen fraction 0.56 versus 1.72 percent.">
+        <svg viewBox="-10 0 350 305" aria-hidden="true"><text x="165" y="25" text-anchor="middle" class="chart-title">Size-resolved composition</text><path d="M 60 250.0 H 305" class="gridline"/><text x="50" y="255.0" text-anchor="end" class="tick">0%</text><path d="M 60 205.0 H 305" class="gridline"/><text x="50" y="210.0" text-anchor="end" class="tick">10%</text><path d="M 60 160.0 H 305" class="gridline"/><text x="50" y="165.0" text-anchor="end" class="tick">20%</text><path d="M 60 115.0 H 305" class="gridline"/><text x="50" y="120.0" text-anchor="end" class="tick">30%</text><path d="M 60 70.0 H 305" class="gridline"/><text x="50" y="75.0" text-anchor="end" class="tick">40%</text><rect x="103" y="189.25" width="57" height="60.75" rx="2" class="bar-aero"/><text x="131.5" y="179.25" text-anchor="middle" class="bar-value">13.5%</text><text x="131.5" y="280" text-anchor="middle" class="tick">AeroMELD</text><rect x="207" y="109.6" width="57" height="140.4" rx="2" class="bar-sectional"/><text x="235.5" y="99.6" text-anchor="middle" class="bar-value">31.2%</text><text x="235.5" y="280" text-anchor="middle" class="tick">Sectional</text></svg>
+        <svg viewBox="350 0 350 305" aria-hidden="true"><text x="525" y="25" text-anchor="middle" class="chart-title">CCN activation</text><path d="M 420 250.0 H 665" class="gridline"/><text x="410" y="255.0" text-anchor="end" class="tick">0%</text><path d="M 420 205.0 H 665" class="gridline"/><text x="410" y="210.0" text-anchor="end" class="tick">0.625%</text><path d="M 420 160.0 H 665" class="gridline"/><text x="410" y="165.0" text-anchor="end" class="tick">1.25%</text><path d="M 420 115.0 H 665" class="gridline"/><text x="410" y="120.0" text-anchor="end" class="tick">1.875%</text><path d="M 420 70.0 H 665" class="gridline"/><text x="410" y="75.0" text-anchor="end" class="tick">2.5%</text><rect x="463" y="150.64000000000001" width="57" height="99.35999999999999" rx="2" class="bar-aero"/><text x="491.5" y="140.64000000000001" text-anchor="middle" class="bar-value">1.38%</text><text x="491.5" y="280" text-anchor="middle" class="tick">AeroMELD</text><rect x="567" y="107.44" width="57" height="142.56" rx="2" class="bar-sectional"/><text x="595.5" y="97.44" text-anchor="middle" class="bar-value">1.98%</text><text x="595.5" y="280" text-anchor="middle" class="tick">Sectional</text></svg>
+        <svg viewBox="710 0 350 305" aria-hidden="true"><text x="885" y="25" text-anchor="middle" class="chart-title">Frozen fraction</text><path d="M 780 250.0 H 1025" class="gridline"/><text x="770" y="255.0" text-anchor="end" class="tick">0%</text><path d="M 780 205.0 H 1025" class="gridline"/><text x="770" y="210.0" text-anchor="end" class="tick">0.5%</text><path d="M 780 160.0 H 1025" class="gridline"/><text x="770" y="165.0" text-anchor="end" class="tick">1%</text><path d="M 780 115.0 H 1025" class="gridline"/><text x="770" y="120.0" text-anchor="end" class="tick">1.5%</text><path d="M 780 70.0 H 1025" class="gridline"/><text x="770" y="75.0" text-anchor="end" class="tick">2%</text><rect x="823" y="199.6" width="57" height="50.400000000000006" rx="2" class="bar-aero"/><text x="851.5" y="189.6" text-anchor="middle" class="bar-value">0.56%</text><text x="851.5" y="280" text-anchor="middle" class="tick">AeroMELD</text><rect x="927" y="95.19999999999999" width="57" height="154.8" rx="2" class="bar-sectional"/><text x="955.5" y="85.19999999999999" text-anchor="middle" class="bar-value">1.72%</text><text x="955.5" y="280" text-anchor="middle" class="tick">Sectional</text></svg>
+      </div><figcaption>Pooled mean symmetric errors over 2,000 test trajectories and 49 hourly states. The frozen-fraction metric uses a logarithmic transform. Vertical scales differ across panels.</figcaption></figure><div class="comparison-summary"><div><h3>Diagnostic accuracy across the test set</h3><p>AeroMELD has lower pooled mean errors for size-resolved composition, CCN activation, and frozen fraction. The sectional model has lower errors for binned mass, binned number, scattering, and absorption.</p></div><div class="error-table-wrap"><table><caption>Pooled mean symmetric error</caption><thead><tr><th scope="col">Diagnostic</th><th scope="col">AeroMELD</th><th scope="col">Sectional</th></tr></thead><tbody><tr><th scope="row">Size-resolved composition</th><td>13.5%</td><td>31.2%</td></tr><tr><th scope="row">CCN activation</th><td>1.38%</td><td>1.98%</td></tr><tr><th scope="row">Frozen fraction</th><td>0.56%</td><td>1.72%</td></tr></tbody></table><p>2,000 test trajectories, 49 hourly states per trajectory. Frozen fraction uses a logarithmic evaluation transform; composition and CCN use untransformed quantities.</p></div></div>
     </div></section>
 
     <section class="section efficiency-section"><div class="container efficiency-layout"><div><h2>Integration cost</h2><p>A ten-coordinate evolving state supports batched integration on a GPU. The benchmark compares the cost of advancing coagulation over the same simulated duration.</p><div class="benchmark-conditions"><span>48 h simulated</span><span>60 s integration step</span><span>Diagnostics disabled</span></div></div><div class="benchmark"><div class="benchmark-heading"><span>Time per trajectory</span><span>Lower is faster</span></div><div class="benchmark-row"><div><strong>PyPartMC</strong><span>One CPU core</span></div><div class="benchmark-bar reference-bar"></div><strong>2.19 s</strong></div><div class="benchmark-row"><div><strong>Sectional</strong><span>One CPU core</span></div><div class="benchmark-bar sectional-bar"></div><strong>767 ms</strong></div><div class="benchmark-row aero-row"><div><strong>AeroMELD</strong><span>L40S · batch of 2,000</span></div><div class="benchmark-bar aero-bar"></div><strong>0.427 ms</strong></div><p>Logarithmic bars start at 0.1 ms. GPU time is amortized over the batch. Timing excludes initialization and diagnostic decoding; hardware and batching differ between implementations.</p></div></div></section>
