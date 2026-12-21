@@ -37,9 +37,32 @@ document.getElementById('copy-citation').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);button.textContent='Copied';status.textContent='BibTeX copied to clipboard.';setTimeout(()=>{button.textContent='Copy BibTeX';status.textContent='';},2500);}catch{const range=document.createRange();range.selectNodeContents(document.getElementById('bibtex'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Citation selected. Copy it with your browser’s copy command.';}
 });
 
-const navLinks=[...document.querySelectorAll('.header nav a')];
-const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id));}});},{rootMargin:'-20% 0px -55% 0px',threshold:0});
-['overview','how-it-works','results','comparison','paper'].forEach(id=>observer.observe(document.getElementById(id)));
+const navLinks = [...document.querySelectorAll('.header nav a')];
+const navSections = navLinks.map(link => document.querySelector(link.hash));
+let navFrame = 0;
+function updateNav() {
+  navFrame = 0;
+  // A section stays current through its subsections, up to the next link target.
+  const marker = Math.max(90, window.innerHeight * 0.25);
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  let active = 0;
+  navSections.forEach((section, i) => {
+    if ((atBottom || section.getBoundingClientRect().top <= marker) && navLinks[i].getClientRects().length) active = i;
+  });
+  navLinks.forEach((link, i) => {
+    link.classList.toggle('active', i === active);
+    if (i === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function scheduleNav() {
+  if (!navFrame) navFrame = requestAnimationFrame(updateNav);
+}
+window.addEventListener('scroll', scheduleNav, {passive: true});
+window.addEventListener('resize', scheduleNav);
+window.addEventListener('pageshow', scheduleNav);
+new ResizeObserver(scheduleNav).observe(document.body);
+updateNav();
 
 const diagramDescriptions = {
   all: 'The encoder is used at initialization. The neural ODE then advances N and z, and the decoder is evaluated at output times.',
