@@ -103,6 +103,26 @@
       .metric-strip strong { font-size: 22px; }
       .metric-strip strong small, .metric-strip strong em { font-size: 17px; }
     }
+    /* The overlay shares the 1720 × 1320 coordinate system of framework.png.
+       The outer stage padding is intentionally outside the coordinate system. */
+    .framework-image { position: relative; }
+    .framework-image img { width: 100%; }
+    .framework-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .framework-overlay path {
+      fill: rgb(255 255 255 / 72%);
+      fill-rule: evenodd;
+      stroke: var(--accent);
+      stroke-width: clamp(1px, 0.18vw, 2px);
+      vector-effect: non-scaling-stroke;
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+    [data-view="encode"] .focus-encoder,
+    [data-view="evolve"] .focus-dynamics,
+    [data-view="decode"] .focus-outputs { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .framework-overlay path { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -149,8 +169,22 @@
     <section class="section how-it-works" id="how-it-works"><div class="container"><h2 class="how-label">How it works</h2></div>      <figure class="container hero-figure">
         <figcaption>The fixed encoder supplies the initial state. The neural ODE advances it through coagulation, and the decoder returns physical quantities.</figcaption>
         <div class="architecture-stage" id="architecture-stage" data-view="all">
-          <img src="assets/framework.png" alt="AeroMELD-Coag architecture. The initial particle population is encoded once. A scale-covariant neural ODE recursively advances nine shape coordinates and total number. At output times, the fixed decoder returns size-resolved composition, CCN activation, optical properties, and frozen fraction." width="1720" height="1320" loading="lazy">
-          <div class="diagram-focus" aria-hidden="true"></div>
+          <div class="framework-image">
+            <img src="assets/framework.png" alt="AeroMELD-Coag architecture. The initial particle population is encoded once. A scale-covariant neural ODE recursively advances nine shape coordinates and total number. At output times, the fixed decoder returns size-resolved composition, CCN activation, optical properties, and frozen fraction." width="1720" height="1320" loading="lazy">
+            <svg class="framework-overlay" viewBox="0 0 1720 1320" aria-hidden="true" focusable="false">
+              <!-- Outer contour dims the image. Inner contours follow the figure artwork. -->
+              <path class="focus-encoder" d="M-20 -20H1740V1340H-20Z
+                M45 49H400Q415 49 415 64V249Q415 263 400 263H295Q281 263 281 277
+                V810Q281 824 267 824H167Q153 824 153 810V277Q153 263 139 263H45Q30 263 30 248V64Q30 49 45 49Z"/>
+              <path class="focus-dynamics" d="M-20 -20H1740V1340H-20Z
+                M326 284H1609Q1624 284 1624 299V810Q1624 825 1609 825H1419Q1404 825 1404 840
+                V870Q1404 885 1389 885H1102Q1087 885 1087 870V840Q1087 825 1072 825H190
+                Q175 825 175 810V628Q175 613 190 613H296Q311 613 311 598V299Q311 284 326 284Z"/>
+              <path class="focus-outputs" d="M-20 -20H1740V1340H-20Z
+                M65 931.5H1637Q1647 931.5 1647 941.5V1240Q1647 1250 1637 1250H65
+                Q55 1250 55 1240V941.5Q55 931.5 65 931.5Z"/>
+            </svg>
+          </div>
           <button class="zoom-figure" type="button" data-zoom="assets/framework.png" aria-label="Enlarge the architecture figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M3 15v6h6"/></svg></button>
         </div>
         <div class="diagram-toolbar"><div class="diagram-tabs" role="tablist" aria-label="Explore the architecture"><button role="tab" id="diagram-tab-all" aria-selected="true" aria-controls="diagram-description" data-view="all">Full framework</button><button role="tab" id="diagram-tab-encode" aria-selected="false" aria-controls="diagram-description" data-view="encode" tabindex="-1">Encoding</button><button role="tab" id="diagram-tab-evolve" aria-selected="false" aria-controls="diagram-description" data-view="evolve" tabindex="-1">Latent dynamics</button><button role="tab" id="diagram-tab-decode" aria-selected="false" aria-controls="diagram-description" data-view="decode" tabindex="-1">Physical outputs</button></div><button class="diagram-play" id="diagram-play" type="button" aria-pressed="false">Walk through</button></div>
